@@ -141,7 +141,7 @@ for r in runs:
     if rid in seen: continue
     seen.add(rid)
     wf = r.get('workflowName','')
-    if nvidia_only and wf != 'PR Test': continue
+    if nvidia_only and not wf.startswith('PR Test'): continue
     print(f\"{rid}\t{wf}\")
 " 2>/dev/null || true)
 
